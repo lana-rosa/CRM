@@ -20,14 +20,16 @@ Cada chat marca aquí lo que cierra y anota lo que ve de otros temas.
 ## Fase 0: seguridad y limpieza (no depende de la decisión)
 - [x] Orquestador: cerrar funciones expuestas y apagar la copia de stock al ERP (13-nov).
 - [x] Chat 1: `search_path` fijado en las 6 funciones y RLS por rol (13-nov, migración `fase0_search_path_y_rls_por_rol`). Probado con rollback.
-- [ ] Para otro chat (Chat 5, pantallas): la tejedora ya no puede leer `clientes`; en su lista de pedidos el nombre del cliente sale vacío. Revisar que la pantalla lo muestre bien (ej. «—») y que no dé error.
+- [ ] Para otro chat (Chat 5, pantallas): la tejedora ya no puede leer `clientes`; en su lista de pedidos el nombre del cliente sale vacío. Revisar que la pantalla lo muestre bien (ej. «—») y que no dé error. **Decide:** Sara (qué ve la tejedora del cliente: dato personal); lo hace el Chat 5.
 - [x] Chat 5 (17-nov, opción A): ingreso sin pantalla de configuración; URL y clave públicas fijas del CRM; solo entran roles con perfil. Falta la opción B con la Fase 1.
-- [x] Chat 5 (19-nov): recuperación de contraseña solo para colaboradores, con aviso neutro, publicada (PR 40). Sara confirmó el 19-nov que hizo los dos pasos de Supabase (dirección del CRM en Redirect URLs y plantilla «Reset password» en español). Falta confirmar la **llamada en vivo con un correo real** (colaborador y no colaborador): este chat no tiene red hacia Supabase.
+- [x] Chat 5 (19-nov): recuperación de contraseña solo para colaboradores, con aviso neutro, publicada (PR 40); Redirect URLs de `lana-rosa.github.io/CRM/` y plantilla en español hechas por Sara.
+- [ ] Chat 5 (28-nov) · **Recuperación: llamada en vivo con correo real** (colaborador y no colaborador: mismo mensaje y solo llega correo al colaborador). Lo hace Sara o Jennifer (el chat no tiene red hacia Supabase). Detalle en `docs/recuperacion/LEEME.md`.
+- [ ] Chat 5 (28-nov) · **Recuperación desde `larova.lanarosacrochet.com/CRM/`:** la función `recuperar-contrasena` solo acepta el origen `https://lana-rosa.github.io` y siempre redirige a `lana-rosa.github.io/CRM/`; desde la dirección nueva fallará. Arreglo pequeño: aceptar los dos orígenes, redirigir al del pedido y agregar la dirección nueva en Redirect URLs de Supabase (Jennifer). Decide cuándo: Orquestador General / Jennifer (fecha del cambio de dirección); lo hace el Chat 5. Sin esto, no cambiar la dirección del CRM.
 - [x] Chat 5: quitar Stock, Producción y Envíos sobrantes; arreglar Informes y Excel; fijar versión de supabase-js (13-nov, `supabase-js@2.118.0`).
 - [x] Chat 3: quitar código muerto en `crearPedidoDesdeOportunidad` (13-nov).
 
 ## Mudanza del ERP a Cloudflare Pages (aviso del Orquestador ERP)
-- [ ] Chat 5: cuando el Orquestador CRM confirme la dirección nueva, cambiar el enlace `https://lana-rosa.github.io/ERP/` en `avisarPedidoEnERP` (index.html ~3446). Es el único enlace fijo al ERP.
+- [ ] Chat 5: cuando el Orquestador General pase la dirección nueva (la confirman Sara/Jennifer al terminar la mudanza), cambiar el enlace `https://lana-rosa.github.io/ERP/` en `avisarPedidoEnERP` (index.html ~3446). Es el único enlace fijo al ERP.
 
 ## Fases siguientes (opción A decidida)
 - [ ] Fase 1 (Chat 1): un solo cliente, enlazado con `terceros`.
