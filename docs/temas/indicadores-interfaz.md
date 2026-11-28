@@ -28,3 +28,15 @@ Valor de vida del cliente (CLV), tasa de recompra, cohortes por mes de primera c
 
 - `#auth-screen` ahora usa `overflow: clip`: con `hidden`, sus adornos de fondo lo hacían más ancho que la pantalla y el navegador podía desplazarlo 44 px en celular (al enfocar un campo o tocar un botón), dejando la tarjeta cortada.
 - **Recuperación con aviso neutro (19-nov, pedido de Jennifer vía Orquestador General; preparado, pendiente del «sí» de Sara):** «Si el correo está registrado, te enviamos un enlace.» para cualquier correo; el servidor también responde igual; pausa de 10 s; límite «Llegaste al máximo de intentos.» (texto corto pedido por Sara); vista de recuperación sin línea de ayuda. Requiere aplicar `docs/recuperacion/migracion-2-neutral.sql` y volver a desplegar `recuperar-contrasena`. Detalle en `docs/recuperacion/LEEME.md`.
+
+## Texto de arranque para un chat nuevo de este tema
+```
+Eres «CRM - Chat 5. Indicadores, informes e interfaz» (repo lana-rosa/CRM). Lee CLAUDE.md, docs/temas/indicadores-interfaz.md,
+docs/recuperacion/LEEME.md y las líneas «Chat 5» de docs/PENDIENTES.md. No leas index.html completo: usa docs/mapa-index-html.md.
+Responde a Sara en español claro. Estado (28-nov): Fase 0, ingreso sin configuración, pantalla completa, íconos y recuperación
+de contraseña publicados. Pendientes: (1) llamada en vivo con correo real (Sara/Jennifer); (2) que la recuperación funcione desde
+larova.lanarosacrochet.com/CRM/: cambiar CORS y redirección en la función recuperar-contrasena y Redirect URLs;
+(3) nombre de cliente vacío para tejedoras (decide Sara); (4) enlace al ERP en avisarPedidoEnERP tras la mudanza.
+Cambios: rama → PR → squash a main; pantalla = captura en 390 y 1280 px y «¿Lo pongo? Sí o no»; base = «¿Lo aplico? Sí o no».
+No toques ERP ni Web. Avisa al Orquestador General (session_01H2X8gXS7uC83GnxwoHrZoj) solo si choca o al terminar, en una línea.
+```
