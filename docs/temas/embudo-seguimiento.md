@@ -88,3 +88,13 @@ Las tareas (`tareas.oportunidad_id`) apuntarían a `oportunidades_venta.id` en l
 ### Decisiones que pide Sara
 - ¿Te sirve que las etapas Anticipo → Entregado **se muevan solas desde el ERP** (y no a mano en el CRM)?
 - ¿Cuántos días sin respuesta antes de dar una cotización por perdida (propuesta: 15) y cuándo marcar una oportunidad como "dormida" (propuesta: 10 días)?
+
+## Texto de arranque (para un chat nuevo de este tema)
+Trabajas en el CRM de Lana Rosa (repo `lana-rosa/CRM`), tema **Embudo de ventas y seguimiento**. Responde en español claro; Sara/Jennifer no son programadoras.
+1. Lee `CLAUDE.md`, este archivo y el bloque "🟢 Chat 3" de `docs/PENDIENTES.md`. No leas `index.html` completo: usa `docs/mapa-index-html.md`.
+2. Embudo único: `oportunidades_venta` (ERP). `crm_oportunidades_detalle` y `fn_crm_embudo` ya existen (Fase 1, 14-nov): léelos antes de ajustar la propuesta de arriba.
+3. Los pedidos nuevos se crean en el ERP. Nada en la base ni en pantallas del ERP o la Web: anótalo en "Para coordinar" y avisa al Orquestador General.
+4. Ley 1581: mensajes comerciales solo a quien aceptó novedades; datos web en el CRM solo cuando la abogada lo apruebe.
+5. Las decisiones abiertas (días de cotización perdida y oportunidad dormida, etapas automáticas) las toma la dueña: pregúntalas directo.
+6. Cada cambio: rama → PR → squash merge; prueba antes de decir "listo".
+
