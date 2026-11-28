@@ -18,6 +18,16 @@ Hecho: Fase 0 de seguridad; Fase 1 **aplicada en el ERP el 14-nov**. Nada en cur
 - [ ] `fn_crm_promover_contacto` (escribiría en `terceros`): sigue comentada; se acuerda con **ERP Chat 1 Ventas**.
 - [ ] Pantallas del CRM que usen `fn_crm_*`: **Chats 2, 3 y 5**, tras el corte.
 
+## 🟢 Chat 3 (Embudo y seguimiento): abiertos y quién decide (28-nov-2026)
+Hecho: código muerto de `crearPedidoDesdeOportunidad` quitado (13-nov); propuesta de embudo único en `docs/temas/embudo-seguimiento.md` (solo documento; la pantalla no se ha tocado). Nada en curso.
+- [ ] **Cuántos días sin respuesta para dar una cotización por perdida** (propuesta 15). Decide: **la dueña**.
+- [ ] **Cuántos días sin contacto para dar una oportunidad por dormida** (propuesta 10). Decide: **la dueña**.
+- [ ] **¿Las etapas Anticipo → Entregado se mueven solas desde el ERP** (en vez de arrastrar tarjetas)? Decide: **la dueña**.
+- [ ] **Ajustar la propuesta a lo ya aplicado:** `crm_oportunidades_detalle` y `fn_crm_embudo` existen desde el 14-nov (Fase 1); revisarlos (solo lectura) y cambiar la pantalla del embudo para usarlos, tras el corte. Lo hace **Chat 3**; el corte lo decide **la dueña** (propuesta 11-ene-2027).
+- [ ] **Confirmar si `pedidos_canal_venta.referencia_crm_id` puede apuntar a `oportunidades_venta`.** Decide: **Orquestador General con ERP Chat 1 Ventas / Chat 2 Pedidos**.
+- [ ] **Automatizaciones desde la web** (Personaliza → oportunidad y tarea; carrito abandonado): carrito en espera hasta que la abogada apruebe la finalidad (Ley 1581). Decide: **la abogada / la dueña**; dueños web: Web Chat 4 (Personaliza) y Web Chat 5 (datos).
+- [ ] **Fotos de referencia en la tarjeta:** solo con el consentimiento de fotos de la web. Decide: **Web Chat 4**.
+
 ## Fase 1: llevar el CRM a la base del ERP (Chat 1)
 - [x] Diseño: SQL y explicación en `docs/fase1/` (13-nov). Probado en Postgres local con tablas de mentira: 31 comprobaciones, 0 fallas.
 - [x] Revisión del Orquestador ERP (confirmó los 4 detalles de `docs/fase1/LEEME.md` 1b y que la parte web quede fuera) y OK de Sara a la Fase 1 (13-nov). Falta el OK del Orquestador WEB / Web Chat 5 si lo requiere.
