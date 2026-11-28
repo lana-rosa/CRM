@@ -26,3 +26,7 @@
 - Nada de cambios en la base del ERP sábados 9 a. m.–7 p. m. ni el 12–13 dic.
 - El CRM viejo sigue siendo el oficial hasta el corte; no se borra nada de su base sin la dueña.
 - Historial de clientes incompleto hasta llenar `tercero_id`.
+
+## 🟢 Chat 1 — Datos e integración con el ERP (estado 28-nov-2026)
+Fase 0 cerrada y Fase 1 aplicada en el ERP (14-nov); sin trabajo en curso. Lista sin aplicar: `docs/fase1/propuesta-vinculo-pedidos.sql` (16 pedidos, probada 22/22), espera el go del General + ERP + la dueña.
+Decide la dueña: PED-2026-00553 y 00562, 3 clientes sin vínculo, corte 11-ene-2027, preguntas a la abogada (Ley 1581). Detalle en `docs/PENDIENTES.md`.

@@ -7,6 +7,17 @@ Cada chat marca aquí lo que cierra y anota lo que ve de otros temas.
 - [x] Borrado del Vault del CRM el secreto `os_service_role_key` (13-nov, lo confirmó Sara).
 - [ ] Activar en Supabase (proyecto Lana Rosa CRM) → Authentication → protección de contraseñas filtradas.
 
+## 🟢 Chat 1 (Datos e integración con el ERP): abiertos y quién decide (28-nov-2026)
+Hecho: Fase 0 de seguridad; Fase 1 **aplicada en el ERP el 14-nov**. Nada en curso. Detalle en `docs/fase1/LEEME.md`.
+- [ ] **Go a `docs/fase1/propuesta-vinculo-pedidos.sql`** (llena `tercero_id` en 16 pedidos del ERP; lista y probada en local 22/22; no aplicada). Decide: **Orquestador General con el ERP (ERP Chat 2 Pedidos) y la dueña**. Respetar horarios prohibidos del ERP.
+- [ ] **PED-2026-00553 (02-nov) y PED-2026-00562 (11-nov)**: ¿quién es el cliente? Decide: **la dueña**.
+- [ ] **3 clientes del CRM sin vínculo** (uno con el correo del negocio, uno vacío, una clienta real del 12-nov): pasar a `terceros` o `crm_contactos`, o dejar. Decide: **la dueña**.
+- [ ] **Fecha de corte al ERP** (propuesta 11-ene-2027; el CRM viejo sigue oficial y no se borra nada). Decide: **la dueña**.
+- [ ] **Preguntas a la abogada (Ley 1581)**, `docs/fase1/LEEME.md` sección 6: datos web en el CRM (activa `propuesta-web-pendiente.sql` y la casa Agenda), prospectos sin autorización, 10 terceros sin constancia. Las lleva **la dueña**.
+- [ ] **Protección de contraseñas filtradas** en Supabase (proyecto CRM → Authentication). Hace: **la dueña**.
+- [ ] `fn_crm_promover_contacto` (escribiría en `terceros`): sigue comentada; se acuerda con **ERP Chat 1 Ventas**.
+- [ ] Pantallas del CRM que usen `fn_crm_*`: **Chats 2, 3 y 5**, tras el corte.
+
 ## Fase 1: llevar el CRM a la base del ERP (Chat 1)
 - [x] Diseño: SQL y explicación en `docs/fase1/` (13-nov). Probado en Postgres local con tablas de mentira: 31 comprobaciones, 0 fallas.
 - [x] Revisión del Orquestador ERP (confirmó los 4 detalles de `docs/fase1/LEEME.md` 1b y que la parte web quede fuera) y OK de Sara a la Fase 1 (13-nov). Falta el OK del Orquestador WEB / Web Chat 5 si lo requiere.

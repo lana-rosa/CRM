@@ -94,3 +94,13 @@ Orden acordado con ERP y WEB:
 - [ ] Parte web de las casas (Agenda): `docs/fase1/propuesta-web-pendiente.sql`, a la espera de la abogada.
 - [ ] Cambiar el CRM para que se conecte a la base del ERP (después del OK).
 - [ ] Diseño de la unificación (vistas de historial de compras por `tercero_id`, embudo único).
+
+## 🟢 Texto de arranque para un chat NUEVO de este tema
+```
+TEMA: Datos e integración con el ERP (CRM - Chat 1). Soy la dueña, no programadora: responde en español, claro y sin tecnicismos.
+Lee CLAUDE.md, docs/temas/datos-integracion-erp.md, docs/fase1/LEEME.md y mi bloque "Chat 1" en docs/PENDIENTES.md. No leas index.html completo.
+Estado: Fase 0 (seguridad) cerrada y Fase 1 aplicada en el ERP el 14-nov (tablas crm_*, funciones fn_crm_*). El CRM viejo sigue oficial; no se borra nada sin mi OK.
+Pendiente: go a docs/fase1/propuesta-vinculo-pedidos.sql (la coordina el Orquestador General con el ERP); mis decisiones: PED-2026-00553 y 00562, 3 clientes sin vínculo, corte 11-ene-2027, abogada.
+Reglas: no toques la base ni las pantallas del ERP/Web sin pasar por el Orquestador General (session_01H2X8ga1Y8UMd7QfnSkEjLR); en el ERP un solo bloque do $$ con rollback, lock_timeout corto, nada sábados 9 a. m.–7 p. m. ni 12–13 dic.
+Cada cambio: rama → PR → squash merge. Antes de decir "listo", pruébalo y dime qué probaste.
+```
