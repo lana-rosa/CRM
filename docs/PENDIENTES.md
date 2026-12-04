@@ -53,7 +53,7 @@ Hecho: código muerto de `crearPedidoDesdeOportunidad` quitado (13-nov); propues
 - [x] Chat 3: quitar código muerto en `crearPedidoDesdeOportunidad` (13-nov).
 
 ## Mudanza del ERP a Cloudflare Pages (aviso del Orquestador ERP)
-- [ ] Chat 5: cuando el Orquestador General pase la dirección nueva (la confirman Sara/Jennifer al terminar la mudanza), cambiar el enlace `https://lana-rosa.github.io/ERP/` en `avisarPedidoEnERP` (index.html ~3446). Es el único enlace fijo al ERP.
+- [x] (4-dic: ahora `URL_ERP` = `https://larova.lanarosacrochet.com/erp/`, pedidos solo de consulta en el CRM) Chat 5: cuando el Orquestador General pase la dirección nueva (la confirman Sara/Jennifer al terminar la mudanza), cambiar el enlace `https://lana-rosa.github.io/ERP/` en `avisarPedidoEnERP` (index.html ~3446). Es el único enlace fijo al ERP.
 
 ## Fases siguientes (opción A decidida)
 - [ ] Fase 1 (Chat 1): un solo cliente, enlazado con `terceros`.
