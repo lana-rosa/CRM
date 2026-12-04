@@ -41,6 +41,6 @@ Jennifer no podía entrar (contraseña incorrecta) y la recuperación no salía:
 |---|---|
 | `https://lana-rosa.github.io` | `https://lana-rosa.github.io/CRM/` |
 | `https://larova.lanarosacrochet.com` | `https://larova.lanarosacrochet.com/CRM/` |
-| `https://lanarosacrm.saralmunoz1301.workers.dev` | `https://lanarosacrm.saralmunoz1301.workers.dev/` |
+| `https://lanarosacrm.saralmunoz1301.workers.dev` | `https://lanarosacrm.saralmunoz1301.workers.dev/CRM/` (la raíz de workers.dev está vacía; corregido el 4-dic, versión 4) |
 
 Cualquier otro origen recibe el permiso de `larova` (el navegador lo bloquea). Probado con piezas simuladas (las 3 direcciones, una ajena y sin origen). Falta en Supabase → Authentication → URL Configuration → Redirect URLs: `https://larova.lanarosacrochet.com/CRM/**` y `https://lanarosacrm.saralmunoz1301.workers.dev/**` (lo hace Jennifer); sin eso el enlace vuelve a la Site URL.
