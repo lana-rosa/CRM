@@ -3187,6 +3187,7 @@ async function loadDashboard() {
   const recent = await supabase_client.from('pedidos').select('*, clientes(nombre)').eq('archivado', false)
     .gte('fecha_pedido', desde).lte('fecha_pedido', hasta)
     .order('fecha_pedido', { ascending: false }).limit(6);
+  await completarNombresPila(recent.data);
   const tb = document.getElementById('tb-recientes');
   if (!recent.data?.length) { tb.innerHTML = '<tr><td colspan="5"><div class="table-empty"><div class="table-empty-icon">🐑</div><p>No hay pedidos aún</p></div></td></tr>'; return; }
   tb.innerHTML = recent.data.map(p => `
@@ -3203,6 +3204,19 @@ async function loadDashboard() {
 // ══════════════════════════════════════════════════════════
 //  PEDIDOS
 // ══════════════════════════════════════════════════════════
+// La tejedora no puede leer la tabla de clientes: solo recibe el NOMBRE DE PILA del cliente de sus pedidos
+// (función crm_nombres_pila_pedidos, decisión de Jennifer 4-dic-2026). La administradora ya trae el nombre completo.
+async function completarNombresPila(rows) {
+  if (!rows?.length || currentProfile?.role === 'admin') return rows;
+  const ids = rows.filter(p => p.cliente_id && !p.clientes?.nombre).map(p => p.id);
+  if (!ids.length) return rows;
+  const { data, error } = await supabase_client.rpc('crm_nombres_pila_pedidos', { p_ids: ids });
+  if (error) return rows; // sin nombre: se muestra «—»
+  const mapa = {}; (data || []).forEach(r => { mapa[r.pedido_id] = r.nombre_pila; });
+  rows.forEach(p => { if (mapa[p.id]) p.clientes = { nombre: mapa[p.id], solo_pila: true }; });
+  return rows;
+}
+
 async function loadPedidos() {
   const tb = document.getElementById('tb-pedidos');
   tb.innerHTML = '<tr><td colspan="9"><div class="loading-spinner"></div></td></tr>';
@@ -3221,7 +3235,7 @@ async function loadPedidos() {
   const { data, error } = await q;
   if (error) { tb.innerHTML = `<tr><td colspan="9">Error: ${error.message}</td></tr>`; return; }
 
-  let rows = data || [];
+  let rows = await completarNombresPila(data || []);
   // Los pedidos de stock ya listos eran inventario: el stock vive en el ERP.
   rows = rows.filter(p => !(p.es_stock && ['listo','enviado','entregado'].includes(p.estado)));
   if (pedidosSearch) {
@@ -3258,7 +3272,7 @@ async function loadPedidos() {
           <div class="avatar">${initials(p.clientes?.nombre)}</div>
           <div class="client-cell-info">
             <div class="client-cell-name">${p.clientes?.nombre||'—'}</div>
-            <div class="client-cell-channel">${channelTag(p.clientes?.canal||'otro')}</div>
+            ${p.clientes?.solo_pila ? '' : `<div class="client-cell-channel">${channelTag(p.clientes?.canal||'otro')}</div>`}
           </div>
         </div>`}
       </td>
@@ -3739,6 +3753,7 @@ async function loadCalendario() {
   const { data } = await supabase_client.from('pedidos').select('*, clientes(nombre)')
     .gte('fecha_entrega', today).lte('fecha_entrega', in30)
     .not('estado', 'eq', 'entregado').order('fecha_entrega');
+  await completarNombresPila(data);
 
   const tejedoraIds = [...new Set((data||[]).filter(p=>p.tejedora_id).map(p=>p.tejedora_id))];
   let tm = {};
