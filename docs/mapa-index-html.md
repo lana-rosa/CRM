@@ -6,7 +6,8 @@ Líneas aproximadas al 13-nov-2026. Si mueves algo, actualiza este mapa.
 |---|---|
 | 1–17 | `<head>`, manifest, scripts de Supabase (`supabase-js@2.118.0`, versión exacta) y Chart.js |
 | 18–~1300 | CSS |
-| 1311 | Pantalla de **ingreso** (`auth-screen`: correo, contraseña con ojo), luego menú lateral |
+| 1328 | Pantalla de **ingreso** (`auth-screen`: botón de Google, correo, contraseña con ojo), luego menú lateral |
+| 2429 | `entrarConGoogle`, cierre por inactividad (`LarovaInactividad.iniciar`, `cerrarPorInactividad`; script `/CRM/inactividad.js`), luego `handleLogin` |
 | 1419 | Sección **Inicio** (`section-dashboard`) |
 | 1482 | Sección **Pedidos** |
 | 1536 | Sección **Clientes** |

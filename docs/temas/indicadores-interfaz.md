@@ -40,3 +40,12 @@ larova.lanarosacrochet.com/CRM/: cambiar CORS y redirección en la función recu
 Cambios: rama → PR → squash a main; pantalla = captura en 390 y 1280 px y «¿Lo pongo? Sí o no»; base = «¿Lo aplico? Sí o no».
 No toques ERP ni Web. Avisa al Orquestador General (session_01H2X8gXS7uC83GnxwoHrZoj) solo si choca o al terminar, en una línea.
 ```
+
+## Ingreso con Google, inactividad y recuperación desde larova (4-dic-2026)
+- **Diagnóstico:** cuenta de Jennifer bien (admin, sin bloqueo). La contraseña no coincidía y la recuperación no salía: `recuperar-contrasena` solo aceptaba el origen `lana-rosa.github.io`. Versiones 3 y 4 de la función: aceptan `lana-rosa.github.io`, `larova.lanarosacrochet.com` y `lanarosacrm.saralmunoz1301.workers.dev` y vuelven a `/CRM/` de la misma dirección. Jennifer agregó las Redirect URLs `…larova…/CRM/**` y `…workers.dev/**`. Recuperó su acceso a las 9:10 a. m. desde larova.
+- **Google:** botón con la guía de marca arriba del correo. `signInWithOAuth({ provider:'google', redirectTo: location.origin + location.pathname, prompt:'select_account' })`. Al volver, el arranque exige perfil con rol `admin`/`tejedora`; si no, cierra la sesión y avisa «Esa cuenta de Google no tiene acceso al CRM». Los errores de Google en la dirección se distinguen del enlace de correo vencido con la marca `lr_crm_entrada_google` (sessionStorage).
+  Cliente OAuth: el **mismo cliente LAROVA** (Google Cloud `larova-516613`) que usa el ERP; tiene las dos URIs de regreso (ERP y CRM) y **dos secretos**: el viejo es del ERP (no borrarlo), el nuevo está en Supabase del CRM.
+- **Inactividad:** `inactividad.js` (copia del ERP con claves `lr_crm_*`, porque la sesión del CRM es otra base). 15 min → «¿Sigues ahí?» 60 s → cierra la sesión y avisa.
+- **Contraseña:** mínimo 12 (igual a la regla de Supabase), también al crear cuentas en Equipo (que además tenía `cfg.key` sin definir → `CONEXION.key`).
+- **Probado:** Playwright con Supabase simulado: Google con perfil entra, sin perfil «sin acceso», error de cuenta nueva, cancelado, enlace de correo vencido, aviso a los 15 min (no a los 14) y cierre a los 60 s; fotos a 390 y 1280 sin desborde.
+- **Falta:** prueba real de Jennifer con Google; apagar el alta libre de usuarios (ver PENDIENTES).
