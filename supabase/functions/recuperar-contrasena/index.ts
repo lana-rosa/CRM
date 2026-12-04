@@ -10,7 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 const DESTINOS: Record<string, string> = {
   "https://lana-rosa.github.io": "https://lana-rosa.github.io/CRM/",
   "https://larova.lanarosacrochet.com": "https://larova.lanarosacrochet.com/CRM/",
-  "https://lanarosacrm.saralmunoz1301.workers.dev": "https://lanarosacrm.saralmunoz1301.workers.dev/",
+  "https://lanarosacrm.saralmunoz1301.workers.dev": "https://lanarosacrm.saralmunoz1301.workers.dev/CRM/",
 };
 const ORIGEN_POR_DEFECTO = "https://larova.lanarosacrochet.com";
 
