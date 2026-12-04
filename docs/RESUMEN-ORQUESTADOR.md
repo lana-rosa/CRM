@@ -4,7 +4,7 @@
 - **Chat 1. Datos e integración ERP** — Fase 0 (seguridad) cerrada; **Fase 1 aplicada en el ERP el 14-nov** (tablas `crm_*`, funciones `fn_crm_*`, 31/31 pruebas, 0 errores del asesor). Lista sin aplicar: `docs/fase1/propuesta-vinculo-pedidos.sql` (llenar `tercero_id` en 16 pedidos).
 - **Chat 5. Indicadores e interfaz** (28-nov) — hecho: limpieza Fase 0, ingreso sin pantalla de configuración, pantalla completa, íconos, recuperación de contraseña solo para colaboradores (aviso neutro).
   Pendiente: llamada en vivo con correo real (Sara/Jennifer); que la recuperación funcione desde larova.lanarosacrochet.com/CRM/ (CORS y redirección); nombre de cliente vacío para tejedoras (decide Sara); enlace al ERP tras la mudanza.
-  4-dic (Ingreso y recuperación): Jennifer recuperó el acceso; recuperación acepta larova y workers.dev; botón «Iniciar sesión con Google» (cliente LAROVA compartido con el ERP, 2 secretos); cierre por inactividad de 15 min.
+  4-dic (Ingreso y recuperación): Jennifer recuperó el acceso; recuperación acepta larova y workers.dev; botón «Iniciar sesión con Google» (cliente OAuth LAROVA, hoy solo del CRM); cierre por inactividad de 15 min.
   Arranque de un chat nuevo: `docs/temas/indicadores-interfaz.md`, sección «Texto de arranque».
 - **Chat 3. Embudo y seguimiento** — propuesta de embudo único sobre `oportunidades_venta` + `crm_oportunidades_detalle` en `docs/temas/embudo-seguimiento.md`.
 - **Chat 4. Fidelización** — diseño de posventa hecho (`docs/fidelizacion/posventa.md` y `.sql`, 37 pruebas locales); falta probar contra ERP, Resend, web y Seguimiento, y revisión de la Web antes de construir.
