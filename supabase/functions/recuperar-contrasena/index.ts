@@ -6,21 +6,30 @@
 // solo se envía el correo si es colaborador. 'limite' = demasiados intentos desde el mismo aparato.
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
-const ORIGEN = "https://lana-rosa.github.io";
-const REDIRECT = "https://lana-rosa.github.io/CRM/";
-
-const cors = {
-  "Access-Control-Allow-Origin": ORIGEN,
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Vary": "Origin",
+// Direcciones desde donde se abre el CRM → a dónde vuelve el enlace del correo.
+const DESTINOS: Record<string, string> = {
+  "https://lana-rosa.github.io": "https://lana-rosa.github.io/CRM/",
+  "https://larova.lanarosacrochet.com": "https://larova.lanarosacrochet.com/CRM/",
+  "https://lanarosacrm.saralmunoz1301.workers.dev": "https://lanarosacrm.saralmunoz1301.workers.dev/",
 };
+const ORIGEN_POR_DEFECTO = "https://larova.lanarosacrochet.com";
 
-function responder(estado: string, status = 200) {
-  return new Response(JSON.stringify({ estado }), {
-    status,
-    headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
-  });
+function corsPara(req: Request) {
+  const origen = req.headers.get("origin") ?? "";
+  return {
+    "Access-Control-Allow-Origin": DESTINOS[origen] ? origen : ORIGEN_POR_DEFECTO,
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+}
+
+function respuestas(cors: Record<string, string>) {
+  return (estado: string, status = 200) =>
+    new Response(JSON.stringify({ estado }), {
+      status,
+      headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
 }
 
 const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -34,6 +43,9 @@ function direccionDelAparato(req: Request): string {
 }
 
 Deno.serve(async (req: Request) => {
+  const cors = corsPara(req);
+  const responder = respuestas(cors);
+  const redirect = DESTINOS[req.headers.get("origin") ?? ""] ?? DESTINOS[ORIGEN_POR_DEFECTO];
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return responder("error", 405);
 
@@ -67,7 +79,7 @@ Deno.serve(async (req: Request) => {
   const publico = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { error: errEnvio } = await publico.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT });
+  const { error: errEnvio } = await publico.auth.resetPasswordForEmail(email, { redirectTo: redirect });
   if (errEnvio) {
     if (errEnvio.status === 429) return responder("enviado"); // Supabase solo deja pedir 1 enlace por minuto: ya se envió uno
     return responder("error", 502);

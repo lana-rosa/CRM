@@ -33,3 +33,14 @@ Pedido de Jennifer (18-nov-2026) vía Orquestador General; Sara aprobó la base 
 - Pantalla con Playwright a 1280 y 390 px.
 - **Hecho por Sara (19-nov):** dirección del CRM en Redirect URLs y plantilla «Reset password» en español.
 - **Pendiente de confirmar:** llamada en vivo a la función y correo real (colaborador y no colaborador); el chat de interfaz no tiene red hacia Supabase.
+
+## 4-dic: direcciones nuevas
+Jennifer no podía entrar (contraseña incorrecta) y la recuperación no salía: los registros mostraban que el navegador pedía permiso (OPTIONS 204) pero nunca enviaba el pedido, porque la función solo aceptaba `https://lana-rosa.github.io` y el CRM se abrió desde `https://lanarosacrm.saralmunoz1301.workers.dev/`. La versión 3 de `recuperar-contrasena` acepta tres orígenes y el enlace del correo vuelve a la misma dirección:
+
+| Origen | Vuelve a |
+|---|---|
+| `https://lana-rosa.github.io` | `https://lana-rosa.github.io/CRM/` |
+| `https://larova.lanarosacrochet.com` | `https://larova.lanarosacrochet.com/CRM/` |
+| `https://lanarosacrm.saralmunoz1301.workers.dev` | `https://lanarosacrm.saralmunoz1301.workers.dev/` |
+
+Cualquier otro origen recibe el permiso de `larova` (el navegador lo bloquea). Probado con piezas simuladas (las 3 direcciones, una ajena y sin origen). Falta en Supabase → Authentication → URL Configuration → Redirect URLs: `https://larova.lanarosacrochet.com/CRM/**` y `https://lanarosacrm.saralmunoz1301.workers.dev/**` (lo hace Jennifer); sin eso el enlace vuelve a la Site URL.
