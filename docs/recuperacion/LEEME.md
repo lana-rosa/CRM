@@ -44,3 +44,5 @@ Jennifer no podía entrar (contraseña incorrecta) y la recuperación no salía:
 | `https://lanarosacrm.saralmunoz1301.workers.dev` | `https://lanarosacrm.saralmunoz1301.workers.dev/CRM/` (la raíz de workers.dev está vacía; corregido el 4-dic, versión 4) |
 
 Cualquier otro origen recibe el permiso de `larova` (el navegador lo bloquea). Probado con piezas simuladas (las 3 direcciones, una ajena y sin origen). Falta en Supabase → Authentication → URL Configuration → Redirect URLs: `https://larova.lanarosacrochet.com/CRM/**` y `https://lanarosacrm.saralmunoz1301.workers.dev/**` (lo hace Jennifer); sin eso el enlace vuelve a la Site URL.
+
+**4-dic, versión 5:** se quitó `lanarosacrm.saralmunoz1301.workers.dev` (Sara no la usa; estaba vacía). Quedan `lana-rosa.github.io` y `larova.lanarosacrochet.com`. Nota: en los registros de Auth, el campo «referer» muestra la dirección de llegada que calcula Supabase (si no hay otra, la Site URL), no la página real desde donde se abrió el CRM; por eso workers.dev aparecía en los registros.
