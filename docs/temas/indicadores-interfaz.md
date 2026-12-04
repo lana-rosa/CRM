@@ -48,4 +48,4 @@ No toques ERP ni Web. Avisa al Orquestador General (session_01H2X8gXS7uC83GnxwoH
 - **Inactividad:** `inactividad.js` (copia del ERP con claves `lr_crm_*`, porque la sesión del CRM es otra base). 15 min → «¿Sigues ahí?» 60 s → cierra la sesión y avisa.
 - **Contraseña:** mínimo 12 (igual a la regla de Supabase), también al crear cuentas en Equipo (que además tenía `cfg.key` sin definir → `CONEXION.key`).
 - **Probado:** Playwright con Supabase simulado: Google con perfil entra, sin perfil «sin acceso», error de cuenta nueva, cancelado, enlace de correo vencido, aviso a los 15 min (no a los 14) y cierre a los 60 s; fotos a 390 y 1280 sin desborde.
-- **Falta:** prueba real de Jennifer con Google; apagar el alta libre de usuarios (ver PENDIENTES).
+- **Cerrado (4-dic):** ingreso real con Google probado (la cuenta quedó con email + google); «Allow new users to sign up» apagado en Supabase. Queda solo la pregunta a Sara sobre workers.dev (PENDIENTES).
