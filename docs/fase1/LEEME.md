@@ -139,7 +139,9 @@ Principio: **el CRM actual sigue funcionando igual hasta el día del corte**, in
 ### Hallazgo: faltan clientes asignados en el ERP
 El historial por cliente sale **incompleto** porque a muchas ventas del ERP les falta `tercero_id`: solo 18 de 36 `pedidos_canal_venta` lo tienen (de los 26 ligados al CRM, **16 no**), 1 de 8 `ventas_pos` y 0 de 1 `ventas_academia`. Por eso las casas muestran una compra por cliente aunque en el CRM varios tienen 3 o 4 pedidos. No es un fallo de las funciones: es un dato por llenar, y escribir en `pedidos_canal_venta` le toca al ERP (ERP Chat 2 Pedidos). Propuesta de Chat 1 (a revisar por el Orquestador ERP, sin aplicar): un `UPDATE ... where tercero_id is null` solo en los pedidos con vínculo CRM, tomando el cliente del pedido en el CRM → `terceros.crm_cliente_id`, con conteos de verificación y plan de vuelta atrás. Las ventas de mostrador sin cliente probablemente no deban llenarse.
 
-## 10. Propuesta: llenar el cliente de 16 pedidos del ERP (15-nov-2026) — NO aplicada
+## 10. Llenar el cliente de 16 pedidos del ERP (15-nov-2026) — APLICADA el 14-dic-2026
+
+**14-dic-2026, lunes ~7:10 a. m.:** relectura (16/16 existen y vacíos; 10/10 terceros activos y con autorización), prueba con reversa en la base real (0 fallas), aplicación como migración `crm_vinculo_tercero_16_pedidos` y relectura: 16/16 con su tercero, con cliente 25→41, sin cliente 19→3 (PED-2026-00553, 00562 y 00589), total 44 igual, huella igual. Disparador nuevo desde la propuesta: `auditar_actividad` (solo deja constancia de la edición). Asesor de seguridad: 0 ERROR. Go: Jennifer y Orquestador General (con el ERP). La vuelta atrás sigue al final de `propuesta-vinculo-pedidos.sql`.
 
 **Estado: solo documento, para revisión del Orquestador ERP (con ERP Chat 2 Pedidos, dueño de `pedidos_canal_venta`) y de Sara. No se aplicó nada.**
 

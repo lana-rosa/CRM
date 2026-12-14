@@ -37,3 +37,6 @@ Decide la dueña: PED-2026-00553 y 00562, 3 clientes sin vínculo, corte 11-ene-
 Código muerto quitado (13-nov); propuesta de embudo único sobre `oportunidades_venta` en `docs/temas/embudo-seguimiento.md`; pantalla sin cambios. Falta ajustarla a `crm_oportunidades_detalle` y `fn_crm_embudo` (ya aplicados, 14-nov), tras el corte.
 Decide la dueña: 15 días para cotización perdida, 10 para oportunidad dormida, etapas automáticas desde el ERP. Detalle en `docs/PENDIENTES.md`.
 
+
+## Plan de mejoras por etapas (14-dic-2026)
+Etapa A en curso: 16 pedidos del ERP ya tienen su clienta (aplicado 14-dic, 16/16; sin cliente 19→3). Faltan: quién es el cliente de PED-2026-00553, 00562 y 00589; los 3 clientes sin vínculo; fecha de corte. Siguen B (embudo con avisos), C (posventa), D (fechas e inactivas), E (grupos), F (indicadores).
